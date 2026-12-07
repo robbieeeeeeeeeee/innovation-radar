@@ -38,6 +38,7 @@ async function open_(pw){
   const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(E.s),iterations:E.n,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
   const buf=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(E.i)},key,b64(E.d));
   const html=new TextDecoder().decode(buf);
+  try{sessionStorage.setItem('radar_pw_s',pw)}catch(_){}
   document.open();document.write(html);document.close();
 }
 const msg=document.getElementById('msg');
